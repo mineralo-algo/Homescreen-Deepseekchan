@@ -225,14 +225,11 @@
     -webkit-backdrop-filter: blur(28px) saturate(160%);
     border: 1px solid rgba(255,255,255,.16); box-shadow: 0 24px 56px rgba(5,10,24,.55); }
   #notifPanel.open { display: block; animation: pop .18s ease; }
-  .tabs { display: flex; gap: 4px; background: rgba(255,255,255,.08); border-radius: 10px;
-    padding: 3px; margin-bottom: 12px; }
-  .tabs button { flex: 1; border: 0; background: none; cursor: pointer; padding: 5px 0;
-    border-radius: 8px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.65);
-    transition: background .15s ease, color .15s ease; }
-  .tabs button.active { background: rgba(255,255,255,.18); color: #fff; }
-  .tab-page { display: none; }
-  .tab-page.active { display: block; }
+  .notif-head { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 2px 4px 11px; }
+  .notif-head b { font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+  .notif-head span { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5);
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
   .notif { display: flex; gap: 11px; padding: 11px; border-radius: 14px;
     background: rgba(255,255,255,.07); margin-bottom: 9px; }
   .notif:last-child { margin-bottom: 0; }
@@ -243,14 +240,61 @@
   .notif b.white { color: #fff; }
   .notif p { margin: 0; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,.82); }
   .notif time { font-size: 11px; color: rgba(255,255,255,.5); white-space: nowrap; font-weight: 600; }
-  .quota-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.15);
-    overflow: hidden; margin: 8px 0 6px; }
-  .quota-bar i { display: block; height: 100%; border-radius: 4px;
-    background: linear-gradient(90deg,#f59e0b,#fbbf24); }
-  .kv { display: flex; justify-content: space-between; font-size: 12.5px; padding: 7px 2px;
-    border-bottom: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.8); font-weight: 600; }
-  .kv:last-child { border-bottom: 0; }
-  .kv b { color: #fff; font-variant-numeric: tabular-nums; }
+
+  /* ---------- notification tabs + info tab ---------- */
+  .notif-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 999px;
+    background: rgba(255,255,255,.08); }
+  .notif-tabs button { border: 0; background: none; cursor: pointer; padding: 5px 16px;
+    border-radius: 999px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.65);
+    transition: background .15s ease, color .15s ease; }
+  .notif-tabs button[aria-selected="true"] { background: rgba(255,255,255,.18); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+  .info-toolbar { display: flex; justify-content: space-between; align-items: center;
+    padding: 0 4px 10px; }
+  .info-toolbar span { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); }
+  .info-btn { border: 1px solid rgba(255,255,255,.2); cursor: pointer; border-radius: 999px;
+    background: rgba(255,255,255,.1); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 5px 14px; transition: background .15s ease; }
+  .info-btn:hover { background: rgba(255,255,255,.22); }
+  .info-btn:active { opacity: .75; }
+  .info-btn.primary { background: #2f7fe0; border-color: rgba(255,255,255,.25);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+  .info-btn.primary:hover { background: #4da3ff; }
+  .info-card { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07);
+    margin-bottom: 9px; }
+  .info-card:last-child { margin-bottom: 0; }
+  .info-card .ic-head { display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 6px; }
+  .info-card .ic-head b { font-size: 13.5px; font-weight: 800; }
+  .info-card .ic-head .ic-sub { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55);
+    white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .info-card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,.85); }
+  .info-card .big { font-size: 21px; font-weight: 800; line-height: 1.3;
+    font-variant-numeric: tabular-nums; }
+  .info-card .big small { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.7); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; margin-top: 8px;
+    font-size: 12px; font-weight: 600; color: rgba(255,255,255,.72);
+    font-variant-numeric: tabular-nums; }
+  .info-grid b { color: #fff; font-weight: 700; }
+  .info-src { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.45); margin-top: 8px; }
+  .info-warn { font-size: 12px; font-weight: 700; color: #ffd97a; margin-top: 7px; }
+  .info-error { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.8);
+    line-height: 1.6; }
+  .info-error .info-btn { margin-top: 8px; }
+  .usage-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,.16);
+    overflow: hidden; margin: 8px 0 7px; }
+  .usage-bar i { display: block; height: 100%; border-radius: 4px; width: 0;
+    background: linear-gradient(90deg,#4da3ff,#7ee8fa); transition: width .6s ease; }
+  .weather-form { display: flex; gap: 8px; margin-top: 8px; }
+  .weather-form input { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px; background: rgba(10,15,26,.55); color: #fff; padding: 8px 12px;
+    font-size: 16px; font-family: inherit; outline: none; }
+  .weather-form input:focus { border-color: #4da3ff; }
+  .weather-form input::placeholder { color: rgba(255,255,255,.4); }
+  .weather-form .info-btn { flex: none; padding: 8px 18px; font-size: 13px; }
+  .info-link-btn { border: 0; background: none; cursor: pointer; padding: 2px 4px;
+    font-size: 11.5px; font-weight: 700; color: #a8d4ff; white-space: nowrap; }
+  .info-link-btn:hover { color: #fff; }
 
   /* ---------- upload panel + toast ---------- */
   #uploadPanel { position: absolute; right: 18px; bottom: 84px; z-index: 35; width: 272px;
@@ -348,7 +392,7 @@
           <span class="mealbar" id="menuMeal"><small>作り置き</small>1月</span>
           <button type="button" class="bell" id="bellBtn" aria-label="通知センターを開く" aria-expanded="false">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
-            <span class="dot" id="bellDot"></span>
+            <span class="dot" id="bellDot" style="display:none"></span>
           </button>
           <span class="datetime" id="menuDate">1月1日（金）9:41</span>
         </header>
@@ -377,64 +421,22 @@
         </aside>
 
         <section id="notifPanel" aria-label="通知センター">
-          <div class="tabs" role="tablist">
-            <button type="button" role="tab" data-tab="notif" class="active">通知</button>
-            <button type="button" role="tab" data-tab="meal">作り置き</button>
-            <button type="button" role="tab" data-tab="quota">AI利用枠</button>
-            <button type="button" role="tab" data-tab="system">システム</button>
+          <div class="notif-head">
+            <div class="notif-tabs" role="tablist" aria-label="通知の切り替え">
+              <button type="button" role="tab" id="tabMeal" aria-selected="true">作り置き</button>
+              <button type="button" role="tab" id="tabInfo" aria-selected="false">情報</button>
+            </div>
+            <span id="notifUpdated"></span>
           </div>
-          <div class="tab-page active" data-page="notif">
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#f59e0b,#f97316)">AI</span>
-              <div><b>AI利用枠がリセットされました</b>
-                <p>新しい利用枠が付与されました。今日もたくさんチャットやコーディング、デスクトップ作りを楽しめます。</p></div>
-              <time>たった今</time>
+          <div id="notifBody"></div>
+          <div id="infoBody" hidden>
+            <div class="info-toolbar">
+              <span>天気・ドル円・AI利用枠</span>
+              <button type="button" class="info-btn" id="infoRefresh">更新</button>
             </div>
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#8fd0ff,#3a7bd5)">✉</span>
-              <div><b class="white">未読メールが2通あります</b>
-                <p>DeepSeekちゃんが大切なメールを一番上に並べておきました。</p></div>
-              <time>12分前</time>
-            </div>
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#a8f0b8,#2fbf71)">✓</span>
-              <div><b class="white">デスクトップを保存しました</b>
-                <p>壁紙とアイコンの配置を覚えました。次に開いたときもこのままです。</p></div>
-              <time>1時間前</time>
-            </div>
-          </div>
-          <div class="tab-page" data-page="meal">
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#ffb340,#f07f13)">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
-              </span>
-              <div><b id="notifShopTitle">買い物リマインド</b>
-                <p id="notifShopBody">作り置き前日の17:50にお知らせします。</p></div>
-              <time>17:50</time>
-            </div>
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#7ee8c8,#2fbf71)">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v2a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1.6 1.4-1.8 1.4-3.2M13 7c0-1.6 1.4-1.8 1.4-3.2"/></svg>
-              </span>
-              <div><b id="notifNextTitle">次回の作り置き</b>
-                <p id="notifNextBody">1月の予定を表示します。</p></div>
-              <time id="notifNextTime"></time>
-            </div>
-          </div>
-          <div class="tab-page" data-page="quota">
-            <div class="notif">
-              <span class="ic" style="background:linear-gradient(150deg,#f59e0b,#f97316)">AI</span>
-              <div style="flex:1"><b>AI利用枠がリセットされました</b>
-                <p>今期の利用枠は十分にあります。安心してお使いください。</p>
-                <div class="quota-bar" aria-hidden="true"><i style="width:86%"></i></div>
-                <p>残り86%・次回リセット：明日 00:00</p></div>
-            </div>
-          </div>
-          <div class="tab-page" data-page="system">
-            <div class="kv"><span>システム</span><b>Muse OS 1.0</b></div>
-            <div class="kv"><span>ストレージ</span><b id="sysStorage">0B / 75GB</b></div>
-            <div class="kv"><span>ファイル数</span><b id="sysFiles">1ファイル</b></div>
-            <div class="kv"><span>現在の壁紙</span><b id="sysWall">深海メイド</b></div>
+            <div class="info-card" id="weatherCard"></div>
+            <div class="info-card" id="fxCard"></div>
+            <div class="info-card" id="usageCard"></div>
           </div>
         </section>
 
@@ -899,35 +901,387 @@
       : (main ? "<small>作り置き</small>" + main.items[0] + "ほか"
               : "<small>作り置き</small>1月完了");
 
-    /* notification tab */
-    if (nextShop) {
-      $("notifShopBody").textContent = relLabel(nextShop.at) + " " + fmtDay(nextShop.at) +
-        " 17:50に、" + fmtDay(nextShop.forMeal.start) + "の作り置き（" +
-        nextShop.forMeal.items.join("・") + "）分の買い物をリマインドします。";
-    } else {
-      $("notifShopBody").textContent = main
-        ? "今月の買い物リマインドはすべて終わりました。"
-        : "1月の作り置きは完了しました。";
+    /* notification panel: meal-prep facts computed from the device
+       date/time only (no fixed demo notices). Rebuilt on every
+       renderMeal() call, which runs on load, every minute, and when
+       the page becomes visible / is shown again / regains focus. */
+    function noteText(m) {
+      if (!m.note) return "";
+      return m.note === "4日目は冷凍" ? "4日目分は作り置き日に冷凍" : m.note;
     }
-    if (nextPrep) {
-      $("notifNextBody").textContent = fmtDay(nextPrep.start) + "：" +
-        nextPrep.items.join("・") + "（" + periodOf(nextPrep) +
-        (nextPrep.note ? "、" + nextPrep.note : "") + "）";
-      $("notifNextTime").textContent = relLabel(nextPrep.start);
-    } else if (current) {
-      $("notifNextTitle").textContent = "現在の作り置き";
-      $("notifNextBody").textContent = fmtDay(current.start) + "：" +
-        current.items.join("・") + "（" + periodOf(current) +
-        (current.note ? "、" + current.note : "") + "）";
-      $("notifNextTime").textContent = "最終回";
-    } else {
-      $("notifNextTitle").textContent = "1月の作り置き完了";
-      $("notifNextBody").textContent = "全9回、おつかれさまでした。";
-      $("notifNextTime").textContent = "";
+    function card(icon, grad, title, body, time) {
+      return '<div class="notif"><span class="ic" style="background:' + grad + '">' +
+        icon + '</span><div style="flex:1;min-width:0"><b class="white">' + title +
+        "</b><p>" + body + "</p></div>" +
+        (time ? "<time>" + time + "</time>" : "") + "</div>";
     }
+    var POT_BIG = POT_SVG.replace('width="15" height="15"', 'width="19" height="19"');
+    var CART_BIG = CART_SVG.replace('width="15" height="15"', 'width="19" height="19"');
+    var cards = "";
+    if (!main) {
+      cards += card(POT_BIG, "linear-gradient(150deg,#7ee8c8,#2fbf71)",
+        "1月の作り置きは終了しました",
+        "全9回、おつかれさまでした。", "");
+    } else {
+      if (current) {
+        var isPrepDay = today.getTime() === current.start.getTime();
+        cards += card(POT_BIG, "linear-gradient(150deg,#7ee8c8,#2fbf71)",
+          isPrepDay ? "今日は作り置き日" : "現在の回",
+          fmtDay(current.start) + "の作り置き：" + current.items.join("・") +
+            "（" + periodOf(current) +
+            (noteText(current) ? "、" + noteText(current) : "") + "）",
+          isPrepDay ? "今日" : fmtShort(current.start));
+      }
+      if (nextShop) {
+        cards += card(CART_BIG, "linear-gradient(150deg,#ffb340,#f07f13)",
+          "次の買い物リマインド",
+          relLabel(nextShop.at) + " " + fmtDay(nextShop.at) + " 17:50に、" +
+            fmtDay(nextShop.forMeal.start) + "の作り置き（" +
+            nextShop.forMeal.items.join("・") + "）分の買い物です。",
+          relLabel(nextShop.at));
+      } else {
+        cards += card(CART_BIG, "linear-gradient(150deg,#ffb340,#f07f13)",
+          "買い物リマインド",
+          "今月の買い物リマインドはすべて終わりました。", "");
+      }
+      if (nextPrep) {
+        cards += card(POT_BIG, "linear-gradient(150deg,#8fd0ff,#3a7bd5)",
+          "次回の作り置き",
+          fmtDay(nextPrep.start) + "：" + nextPrep.items.join("・") +
+            "（" + periodOf(nextPrep) +
+            (noteText(nextPrep) ? "、" + noteText(nextPrep) : "") + "）",
+          relLabel(nextPrep.start));
+      } else if (current) {
+        cards += card(POT_BIG, "linear-gradient(150deg,#8fd0ff,#3a7bd5)",
+          "次回の作り置き",
+          "今月はこの回が最終回です。", "最終回");
+      }
+    }
+    $("notifBody").innerHTML = cards;
+    $("notifUpdated").textContent = fmtDay(now) + " " + now.getHours() + ":" +
+      String(now.getMinutes()).padStart(2, "0") + " 時点";
+
+    /* bell dot only on a real prep day or shopping-reminder day */
+    var prepToday = MEALS.some(function (m) {
+      return m.start.getTime() === today.getTime();
+    });
+    var shopToday = MEALS.some(function (m, i) {
+      if (i === 0) return false;
+      var eve = new Date(m.start.getFullYear(), m.start.getMonth(), m.start.getDate() - 1);
+      return eve.getTime() === today.getTime();
+    });
+    $("bellDot").style.display = (prepToday || shopToday) ? "" : "none";
   }
-  renderMeal();
-  setInterval(renderMeal, 60000);
+  /* ---------- info tab: weather / USD-JPY / AI usage (real data only) ----------
+     Weather and FX come straight from keyless public APIs; the AI usage
+     figure is read from usage.json sitting next to this page (updated
+     externally a few times a day). Nothing here falls back to a demo or
+     guessed value: a failed fetch shows 取得できませんでした with a retry. */
+  var WEATHER_KEY = "muse-os-weather-place";
+  var weatherPlace = null, weatherEditing = false, weatherError = "";
+  try {
+    var savedPlace = JSON.parse(localStorage.getItem(WEATHER_KEY) || "null");
+    if (savedPlace && isFinite(savedPlace.lat) && isFinite(savedPlace.lon)) {
+      weatherPlace = savedPlace;
+    }
+  } catch (e) { weatherPlace = null; }
+  var infoFetchedAt = { weather: 0, fx: 0, usage: 0 };
+  var infoLoading = { weather: false, fx: false, usage: false };
+  var INFO_TTL = { weather: 15 * 60000, fx: 60 * 60000, usage: 5 * 60000 };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDateTime(d) {
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + d.getHours() + ":" +
+      String(d.getMinutes()).padStart(2, "0");
+  }
+  function fetchJSON(url) {
+    var opts = { cache: "no-store" };
+    var timer = 0;
+    if (window.AbortController) {
+      var ctl = new AbortController();
+      opts.signal = ctl.signal;
+      timer = setTimeout(function () { ctl.abort(); }, 12000);
+    }
+    return fetch(url, opts).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }, function (err) { clearTimeout(timer); throw err; });
+  }
+  function infoErrorHTML(kind) {
+    return '<div class="info-error">取得できませんでした<br>' +
+      '<button type="button" class="info-btn" data-retry="' + kind + '">再試行</button></div>';
+  }
+
+  /* ----- weather (Open-Meteo) ----- */
+  var WMO = {
+    0: "快晴", 1: "晴れ", 2: "晴れ時々曇り", 3: "曇り",
+    45: "霧", 48: "霧（着氷性）",
+    51: "弱い霧雨", 53: "霧雨", 55: "強い霧雨",
+    56: "弱い着氷性の霧雨", 57: "着氷性の霧雨",
+    61: "弱い雨", 63: "雨", 65: "強い雨",
+    66: "弱い着氷性の雨", 67: "着氷性の雨",
+    71: "弱い雪", 73: "雪", 75: "強い雪", 77: "霧雪",
+    80: "弱いにわか雨", 81: "にわか雨", 82: "激しいにわか雨",
+    85: "弱いにわか雪", 86: "にわか雪",
+    95: "雷雨", 96: "ひょうを伴う雷雨", 99: "激しいひょうを伴う雷雨"
+  };
+  function placeLabel(p) {
+    return p.name + (p.admin1 && p.admin1 !== p.name ? "（" + p.admin1 + "）" : "");
+  }
+  function renderWeatherForm(message) {
+    $("weatherCard").innerHTML =
+      '<div class="ic-head"><b>天気</b></div>' +
+      "<p>" + (weatherPlace
+        ? "表示する都市を変更できます。"
+        : "都市名を入力すると、その場所の天気を表示します。") + "</p>" +
+      (message ? '<div class="info-warn">' + esc(message) + "</div>" : "") +
+      '<form class="weather-form" id="weatherForm">' +
+      '<input type="text" id="weatherCity" placeholder="例：東京" autocomplete="off" ' +
+      'value="' + (weatherPlace ? esc(weatherPlace.name) : "") + '" />' +
+      '<button type="submit" class="info-btn primary">保存</button></form>' +
+      (weatherPlace
+        ? '<button type="button" class="info-link-btn" data-weather-cancel="1">キャンセル</button>'
+        : "") +
+      '<div class="info-src">天気: Open-Meteo</div>';
+    var form = $("weatherForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      saveWeatherCity($("weatherCity").value.trim());
+    });
+  }
+  function saveWeatherCity(city) {
+    if (!city) { renderWeatherForm("都市名を入力してください。"); return; }
+    $("weatherCard").innerHTML =
+      '<div class="ic-head"><b>天気</b></div><p>「' + esc(city) + '」を検索しています…</p>';
+    /* The geocoder matches full names (東京都, 大阪市), so a bare 東京 or
+       大阪 finds nothing: retry with 市・都・府・県・区・町・村 appended. */
+    var attempts = [city];
+    if (!/[都道府県市区町村]$/.test(city)) {
+      ["市", "都", "府", "県", "区", "町", "村"].forEach(function (suffix) {
+        attempts.push(city + suffix);
+      });
+    }
+    function search(i) {
+      var url = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+        encodeURIComponent(attempts[i]) + "&count=5&language=ja&format=json";
+      return fetchJSON(url).then(function (data) {
+        var results = (data && data.results) || [];
+        if (!results.length && i + 1 < attempts.length) return search(i + 1);
+        return results;
+      });
+    }
+    search(0).then(function (results) {
+      if (!results.length) {
+        weatherEditing = true;
+        renderWeatherForm("「" + city + "」が見つかりませんでした。別の表記でお試しください。");
+        return;
+      }
+      var hit = results.filter(function (r) { return r.country_code === "JP"; })[0] ||
+        results[0];
+      weatherPlace = {
+        name: hit.name, admin1: hit.admin1 || "",
+        lat: hit.latitude, lon: hit.longitude
+      };
+      try { localStorage.setItem(WEATHER_KEY, JSON.stringify(weatherPlace)); } catch (e) {}
+      weatherEditing = false;
+      infoFetchedAt.weather = 0;
+      fetchWeather();
+    }).catch(function () {
+      weatherEditing = true;
+      renderWeatherForm("取得できませんでした。通信環境を確認して、もう一度お試しください。");
+    });
+  }
+  function renderWeatherLoading() {
+    $("weatherCard").innerHTML =
+      '<div class="ic-head"><b>天気</b><span class="ic-sub">' +
+      esc(placeLabel(weatherPlace)) + '</span></div><p>取得しています…</p>';
+  }
+  function fetchWeather() {
+    if (!weatherPlace || infoLoading.weather) return;
+    infoLoading.weather = true;
+    if (!weatherEditing) renderWeatherLoading();
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + weatherPlace.lat +
+      "&longitude=" + weatherPlace.lon +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=auto&forecast_days=1";
+    fetchJSON(url).then(function (data) {
+      infoLoading.weather = false;
+      infoFetchedAt.weather = Date.now();
+      if (weatherEditing) return;
+      var cur = data.current || {}, daily = data.daily || {};
+      function num(v, digits) {
+        return (v == null || !isFinite(v)) ? "—" : Number(v).toFixed(digits);
+      }
+      var precip = (daily.precipitation_probability_max || [])[0];
+      $("weatherCard").innerHTML =
+        '<div class="ic-head"><b>天気</b><span class="ic-sub">' +
+        esc(placeLabel(weatherPlace)) +
+        '<button type="button" class="info-link-btn" data-weather-change="1">変更</button>' +
+        "</span></div>" +
+        '<div class="big">' + esc(WMO[cur.weather_code] || "—") + " " +
+        num(cur.temperature_2m, 1) + "<small>℃</small></div>" +
+        '<div class="info-grid">' +
+        "<span>体感温度 <b>" + num(cur.apparent_temperature, 1) + "℃</b></span>" +
+        "<span>今日の最高／最低 <b>" + num((daily.temperature_2m_max || [])[0], 1) +
+          "℃／" + num((daily.temperature_2m_min || [])[0], 1) + "℃</b></span>" +
+        "<span>降水確率 <b>" + (precip == null ? "—" : Math.round(precip) + "%") + "</b></span>" +
+        "<span>湿度 <b>" + num(cur.relative_humidity_2m, 0) + "%</b></span>" +
+        "<span>風速 <b>" + num(cur.wind_speed_10m, 1) + " km/h</b></span>" +
+        "<span>取得時刻 <b>" + fmtDateTime(new Date()) + "</b></span>" +
+        "</div>" +
+        '<div class="info-src">天気: Open-Meteo</div>';
+    }).catch(function () {
+      infoLoading.weather = false;
+      if (weatherEditing) return;
+      $("weatherCard").innerHTML =
+        '<div class="ic-head"><b>天気</b><span class="ic-sub">' +
+        esc(placeLabel(weatherPlace)) +
+        '<button type="button" class="info-link-btn" data-weather-change="1">変更</button>' +
+        "</span></div>" + infoErrorHTML("weather") +
+        '<div class="info-src">天気: Open-Meteo</div>';
+    });
+  }
+
+  /* ----- USD/JPY (Frankfurter) ----- */
+  function fetchFx() {
+    if (infoLoading.fx) return;
+    infoLoading.fx = true;
+    if (!infoFetchedAt.fx) {
+      $("fxCard").innerHTML =
+        '<div class="ic-head"><b>ドル円</b></div><p>取得しています…</p>';
+    }
+    fetchJSON("https://api.frankfurter.dev/v1/latest?base=USD&symbols=JPY")
+      .then(function (data) {
+        infoLoading.fx = false;
+        infoFetchedAt.fx = Date.now();
+        var rate = data && data.rates && data.rates.JPY;
+        if (!isFinite(rate)) throw new Error("no rate");
+        var dateLabel = "";
+        if (data.date) {
+          var p = String(data.date).split("-");
+          if (p.length === 3) dateLabel = (+p[1]) + "月" + (+p[2]) + "日の参考レート";
+        }
+        $("fxCard").innerHTML =
+          '<div class="ic-head"><b>ドル円</b>' +
+          (dateLabel ? '<span class="ic-sub">' + esc(dateLabel) + "</span>" : "") +
+          "</div>" +
+          '<div class="big">1ドル = ' + Number(rate).toFixed(2) + "<small>円</small></div>" +
+          '<div class="info-src">為替: Frankfurter（参考レート）</div>';
+      }).catch(function () {
+        infoLoading.fx = false;
+        $("fxCard").innerHTML =
+          '<div class="ic-head"><b>ドル円</b></div>' + infoErrorHTML("fx") +
+          '<div class="info-src">為替: Frankfurter（参考レート）</div>';
+      });
+  }
+
+  /* ----- AI usage (usage.json next to this page) ----- */
+  function fetchUsage() {
+    if (infoLoading.usage) return;
+    infoLoading.usage = true;
+    if (!infoFetchedAt.usage) {
+      $("usageCard").innerHTML =
+        '<div class="ic-head"><b>AI利用枠</b></div><p>取得しています…</p>';
+    }
+    fetchJSON("./usage.json?t=" + Date.now()).then(function (data) {
+      infoLoading.usage = false;
+      infoFetchedAt.usage = Date.now();
+      var used = Number(data && data.used_percent);
+      if (!isFinite(used)) throw new Error("no usage");
+      used = Math.max(0, Math.min(100, used));
+      var remaining = Number(data.remaining_percent);
+      if (!isFinite(remaining)) remaining = 100 - used;
+      remaining = Math.max(0, Math.min(100, remaining));
+      var reset = data.reset_at ? new Date(data.reset_at) : null;
+      var updated = data.updated_at ? new Date(data.updated_at) : null;
+      var stale = updated && !isNaN(updated) &&
+        (Date.now() - updated.getTime() > 12 * 3600000);
+      $("usageCard").innerHTML =
+        '<div class="ic-head"><b>AI利用枠</b>' +
+        (updated && !isNaN(updated)
+          ? '<span class="ic-sub">最終更新 ' + fmtDateTime(updated) + "</span>" : "") +
+        "</div>" +
+        '<div class="usage-bar" aria-hidden="true"><i style="width:' + used + '%"></i></div>' +
+        "<p>使用率 <b>" + Math.round(used) + "%</b>・残り <b>" +
+        Math.round(remaining) + "%</b>" +
+        (reset && !isNaN(reset) ? "<br>リセット " + fmtDateTime(reset) : "") + "</p>" +
+        (stale ? '<div class="info-warn">更新が古い可能性があります</div>' : "");
+    }).catch(function () {
+      infoLoading.usage = false;
+      $("usageCard").innerHTML =
+        '<div class="ic-head"><b>AI利用枠</b></div>' + infoErrorHTML("usage");
+    });
+  }
+
+  /* Refresh only what is stale (weather 15min / FX 1h / usage 5min);
+     the manual 更新 button forces everything. */
+  function refreshInfo(force) {
+    var now = Date.now();
+    if (weatherPlace && !weatherEditing &&
+        (force || now - infoFetchedAt.weather > INFO_TTL.weather)) fetchWeather();
+    if (force || now - infoFetchedAt.fx > INFO_TTL.fx) fetchFx();
+    if (force || now - infoFetchedAt.usage > INFO_TTL.usage) fetchUsage();
+  }
+  if (weatherPlace) renderWeatherLoading(); else renderWeatherForm("");
+  $("fxCard").innerHTML =
+    '<div class="ic-head"><b>ドル円</b></div><p>取得しています…</p>';
+  $("usageCard").innerHTML =
+    '<div class="ic-head"><b>AI利用枠</b></div><p>取得しています…</p>';
+  $("infoRefresh").addEventListener("click", function () { refreshInfo(true); });
+  $("infoBody").addEventListener("click", function (e) {
+    var retry = e.target.closest("[data-retry]");
+    if (retry) {
+      var kind = retry.dataset.retry;
+      if (kind === "weather") fetchWeather();
+      else if (kind === "fx") fetchFx();
+      else if (kind === "usage") fetchUsage();
+      return;
+    }
+    if (e.target.closest("[data-weather-change]")) {
+      weatherEditing = true;
+      renderWeatherForm("");
+      var input = $("weatherCity");
+      if (input) { input.focus(); input.select(); }
+      return;
+    }
+    if (e.target.closest("[data-weather-cancel]")) {
+      weatherEditing = false;
+      infoFetchedAt.weather = 0;
+      fetchWeather();
+    }
+  });
+
+  /* tabs: 作り置き / 情報 */
+  var tabMeal = $("tabMeal"), tabInfo = $("tabInfo");
+  function selectTab(info) {
+    tabMeal.setAttribute("aria-selected", info ? "false" : "true");
+    tabInfo.setAttribute("aria-selected", info ? "true" : "false");
+    $("notifBody").hidden = info;
+    $("infoBody").hidden = !info;
+    if (info) refreshInfo(false);
+  }
+  tabMeal.addEventListener("click", function () { selectTab(false); });
+  tabInfo.addEventListener("click", function () { selectTab(true); });
+
+  /* Recompute everything date-based from the device clock: on load,
+     every minute while open, and whenever a page kept in the
+     background (e.g. opened from the home screen) is shown again.
+     The info tab re-fetches on the same occasions, throttled by
+     refreshInfo's per-item TTLs. */
+  function refreshDateViews() { tickClock(); renderMeal(); refreshInfo(false); }
+  refreshDateViews();
+  setInterval(refreshDateViews, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") refreshDateViews();
+  });
+  window.addEventListener("pageshow", refreshDateViews);
+  window.addEventListener("focus", refreshDateViews);
 
   /* ---------- wallpapers: presets, crossfade, file, drag & drop ---------- */
   var WALLS = [
@@ -943,7 +1297,6 @@
     var done = function () {
       back.classList.add("on"); front.classList.remove("on");
       frontIsA = !frontIsA;
-      $("sysWall").textContent = name;
     };
     if (back.getAttribute("src") === src) { done(); return; }
     back.onload = done;
@@ -986,8 +1339,6 @@
     var count = fileCount + "ファイル";
     $("storageText").textContent = text;
     $("fileCount").textContent = count;
-    $("sysStorage").textContent = text;
-    $("sysFiles").textContent = count;
     $("uploadSub").textContent = "使用中 " + text + "・" + count;
     var pct = Math.max(1.5, Math.min(100, totalBytes / (75 * 1024 * 1024 * 1024) * 100));
     $("storageBar").style.width = pct + "%";
@@ -1117,18 +1468,10 @@
     var wasOpen = notifPanel.classList.contains("open");
     closePanels();
     if (!wasOpen) {
+      refreshDateViews(); /* never show a stale panel */
       notifPanel.classList.add("open");
       bellBtn.setAttribute("aria-expanded", "true");
-      $("bellDot").style.display = "none";
     }
-  });
-  document.querySelectorAll(".tabs button").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll(".tabs button").forEach(function (t) { t.classList.remove("active"); });
-      document.querySelectorAll(".tab-page").forEach(function (p) { p.classList.remove("active"); });
-      tab.classList.add("active");
-      document.querySelector('[data-page="' + tab.dataset.tab + '"]').classList.add("active");
-    });
   });
   desktop.addEventListener("click", function (e) {
     if (!e.target.closest(".dropdown") && !e.target.closest("#notifPanel") &&
